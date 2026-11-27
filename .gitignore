@@ -1,0 +1,48 @@
+# Dependencies & Build Artifacts
+**/node_modules/
+**/.next/
+**/.turbo/
+**/.content-collections/
+**/dist/
+**/build/
+**/*.tsbuildinfo
+.venv/
+**/__pycache__/
+**/*.pyc
+
+# Secrets & Environment Files (NEVER commit)
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+ngrok_domain.txt
+tunnel_url.txt
+cloudflared.log
+*.log
+
+# Upstream Reference Clones (Core extracted into opencut-classic & custom_modules)
+/opencut/
+/storytold_modules/
+/voice_studio/
+
+# Runtime Outputs, Caches & Rendered Media Binaries
+/custom_modules/rendered_videos/
+/custom_modules/remotion_bundle_cache/
+/custom_modules/muse_projects/
+/custom_modules/characters/
+/custom_modules/character_assets/
+/custom_modules/voice_outputs/
+/custom_modules/sfx_cache/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

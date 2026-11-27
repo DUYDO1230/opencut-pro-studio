@@ -1,0 +1,247 @@
+{
+  "version": "2.0.0-pro",
+  "name": "AI Video Revolution 2026",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "totalDuration": 11
+  },
+  "tracks": [
+    {
+      "id": "track_subtitles",
+      "name": "Captions (Alex Hormozi Style)",
+      "type": "caption",
+      "elements": [
+        {
+          "id": "sub_1",
+          "type": "caption",
+          "text": "CAPCUT CHARGES YOU FOR BASIC FEATURES...",
+          "time": {
+            "start": 0,
+            "duration": 3.5
+          },
+          "style": {
+            "fontFamily": "Inter",
+            "fontSize": 48,
+            "fontWeight": "900",
+            "color": "#FFFF00",
+            "stroke": {
+              "color": "#000000",
+              "width": 8
+            },
+            "alignment": "center",
+            "yPositionPercent": 75,
+            "animation": "pop_bounce"
+          }
+        },
+        {
+          "id": "sub_2",
+          "type": "caption",
+          "text": "SO WE COMBINED OPENCUT WITH ADOBE-GRADE ENGINES!",
+          "time": {
+            "start": 3.5,
+            "duration": 4
+          },
+          "style": {
+            "fontFamily": "Inter",
+            "fontSize": 48,
+            "fontWeight": "900",
+            "color": "#FFFF00",
+            "stroke": {
+              "color": "#000000",
+              "width": 8
+            },
+            "alignment": "center",
+            "yPositionPercent": 75,
+            "animation": "pop_bounce"
+          }
+        },
+        {
+          "id": "sub_3",
+          "type": "caption",
+          "text": "100% OPEN-SOURCE, PRIVATE, AND FULLY AUTOMATED.",
+          "time": {
+            "start": 7.5,
+            "duration": 3.5
+          },
+          "style": {
+            "fontFamily": "Inter",
+            "fontSize": 48,
+            "fontWeight": "900",
+            "color": "#FFFF00",
+            "stroke": {
+              "color": "#000000",
+              "width": 8
+            },
+            "alignment": "center",
+            "yPositionPercent": 75,
+            "animation": "pop_bounce"
+          }
+        }
+      ]
+    },
+    {
+      "id": "track_video",
+      "name": "Main Visual Footage",
+      "type": "video",
+      "elements": [
+        {
+          "id": "clip_1",
+          "type": "video",
+          "name": "Scene 1",
+          "source": "https://example.com/assets/clip_1.mp4",
+          "time": {
+            "start": 0,
+            "duration": 3.5
+          },
+          "transform": {
+            "scale": 1,
+            "position": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "animations": [
+            {
+              "property": "scale",
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": 1,
+                  "outEase": {
+                    "speed": 0,
+                    "influence": 33.333
+                  }
+                },
+                {
+                  "time": 3.5,
+                  "value": 1.15,
+                  "inEase": {
+                    "speed": 0,
+                    "influence": 33.333
+                  }
+                }
+              ]
+            }
+          ],
+          "colorGrade": {
+            "preset": "CinematicWarm",
+            "exposure": 0.1,
+            "contrast": 1.05,
+            "temperature": 25
+          }
+        },
+        {
+          "id": "clip_2",
+          "type": "video",
+          "name": "Scene 2",
+          "source": "https://example.com/assets/clip_2.mp4",
+          "time": {
+            "start": 3.5,
+            "duration": 4
+          },
+          "transform": {
+            "scale": 1.15,
+            "position": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "animations": [
+            {
+              "property": "scale",
+              "keyframes": [
+                {
+                  "time": 3.5,
+                  "value": 1.15,
+                  "outEase": {
+                    "speed": 0,
+                    "influence": 33.333
+                  }
+                },
+                {
+                  "time": 7.5,
+                  "value": 1,
+                  "inEase": {
+                    "speed": 0,
+                    "influence": 33.333
+                  }
+                }
+              ]
+            }
+          ],
+          "colorGrade": {
+            "preset": "CinematicWarm",
+            "exposure": 0.1,
+            "contrast": 1.05,
+            "temperature": 25
+          }
+        },
+        {
+          "id": "clip_3",
+          "type": "video",
+          "name": "Scene 3",
+          "source": "https://example.com/assets/clip_3.mp4",
+          "time": {
+            "start": 7.5,
+            "duration": 3.5
+          },
+          "transform": {
+            "scale": 1,
+            "position": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "animations": [
+            {
+              "property": "scale",
+              "keyframes": [
+                {
+                  "time": 7.5,
+                  "value": 1,
+                  "outEase": {
+                    "speed": 0,
+                    "influence": 33.333
+                  }
+                },
+                {
+                  "time": 11,
+                  "value": 1.15,
+                  "inEase": {
+                    "speed": 0,
+                    "influence": 33.333
+                  }
+                }
+              ]
+            }
+          ],
+          "colorGrade": {
+            "preset": "CinematicWarm",
+            "exposure": 0.1,
+            "contrast": 1.05,
+            "temperature": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "track_audio",
+      "name": "Background Music (Auto-ducked)",
+      "type": "audio",
+      "elements": [
+        {
+          "id": "bgm_1",
+          "type": "audio",
+          "source": "https://example.com/assets/chill-beat.mp3",
+          "time": {
+            "start": 0,
+            "duration": 11
+          },
+          "volume": 0.12
+        }
+      ]
+    }
+  ]
+}
