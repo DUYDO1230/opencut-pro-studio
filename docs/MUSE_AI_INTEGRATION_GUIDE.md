@@ -43,6 +43,7 @@ sequenceDiagram
 | `add_captions` | Tự động sinh phụ đề karaoke chữ vàng nổi bật phong cách Alex Hormozi từ transcript của Muse AI. |
 | `cut_silence` | Loại bỏ các khoảng lặng trong video dựa trên mốc thời gian của Muse AI. |
 | `apply_color_grade` | Áp dụng preset màu điện ảnh (CinematicWarm, TealAndOrange). |
+| `produce_editorial_launch` | **(v4.1.0-editorial — Khuyến nghị)** Dựng trọn bộ video giới thiệu website / thương hiệu 3 tầng kết hợp: HyperFrames Full-Bleed Cinema Opening & 3D macOS Browser + Remotion 4 Spring Bento Grid & Interactive CTA/End Card + FFmpeg Split-Screen & 5 chuyển cảnh WebGL GLSL + VoiceStudio + BGM Ducking. |
 
 ---
 

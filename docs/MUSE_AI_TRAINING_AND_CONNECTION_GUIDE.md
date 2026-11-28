@@ -62,6 +62,7 @@ Hệ thống tích hợp **Cloudflare Tunnel** (`cloudflared`) tự động kíc
           "register_character",
           "list_characters",
           "produce_cartoon_episode",
+          "produce_editorial_launch",
           "upload_asset"
         ],
         "description": "Phân tích video/folder Drive (analyze_video), dò nhịp BPM nhạc nền (analyze_audio_beats), dựng phim CapCut NLE Beat-Synced/SFX/Skia Emoji Title, lồng tiếng VoiceStudio AI, hoặc render MP4 qua FFmpeg"
@@ -382,7 +383,12 @@ QUY TRÌNH BẮT BUỘC KHI NGƯỜI DÙNG GỬI VIDEO HOẶC FOLDER GOOGLE DRIV
    - Có thể kiểm tra nhân vật đã lưu bằng `action: "list_characters"`.
    - Để sản xuất tập phim hoàn chỉnh: gọi `action: "produce_cartoon_episode"` kèm `scenes[]` (`characterId`, `dialogue`, `action`, `setting`, `shotType`, `motion`), backend tự tạo ảnh đồng nhất + 2.5D Ken Burns + giọng riêng từng nhân vật + phụ đề karaoke + MP4.
 
-7. PHẢN HỒI CHO NGƯỜI DÙNG:
+7. DỰNG VIDEO GIỚI THIỆU WEBSITE / THƯƠNG HIỆU CHUẨN 3 TẦNG HYBRID EDITORIAL LUXURY (v4.1.0-editorial — KHUYẾN NGHỊ MẶC ĐỊNH):
+   - Khi người dùng gửi bộ ảnh xưởng/sản phẩm + ảnh chụp giao diện website để làm video giới thiệu thương hiệu cao cấp: gọi thẳng `action: "produce_editorial_launch"` kèm `payload.launchSpec` (`brandName`, `websiteUrl`, `contactText`, `tagline`, `taglineItalic`, `metrics[]`, `media: { openingHero, openingFocus, bentoPrimary, bentoSecondaryLeft, bentoSecondaryRight, webHome, webHomeCrop, splitTopPhoto, splitBottomWeb, darkShowcaseWeb, ctaWeb }`, `voiceover: { text, voice, rate }`).
+   - Hệ thống tự phối 3 tầng không chồng rối: (1) HyperFrames Full-Bleed Cinema Opening + Trình duyệt macOS 3D nền kem lụa có vệt sáng kính + Obsidian Dark Showcase; (2) Remotion 4 Spring Bento Grid nhảy số thật + Form CTA tương tác chuyển Cartier End Card; (3) FFmpeg Split-Screen + 5 chuyển cảnh WebGL GLSL + `film-halation` + AutoSFX + BGM Ducking.
+   - Khi dựng video thường bằng `render_export`, ưu tiên `editStyle: "editorial-launch"` (bỏ sạch hộp đen viền vàng & hạt bụi rối mắt, giữ nguyên màu gốc `"Original"`).
+
+8. PHẢN HỒI CHO NGƯỜI DÙNG:
    - Sau khi gọi công cụ thành công, luôn gửi lại `editorUrl`, kèm `voiceover.publicAudioUrl` và `downloadUrl` (MP4) nếu có.
 ```
 

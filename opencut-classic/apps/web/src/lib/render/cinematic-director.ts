@@ -15,6 +15,7 @@ const execFileAsync = promisify(execFile);
 
 export const DIRECTOR_EDIT_STYLES = [
 	"standard",
+	"editorial-launch",
 	"luxury-showcase",
 	"cinematic-poetic",
 	"rhythm-montage",
@@ -48,6 +49,18 @@ export function applyDirectorEditBlueprint({
 	const baseColor = current.colorPreset ?? "Original";
 
 	switch (editStyle) {
+		case "editorial-launch":
+			return {
+				colorPreset: baseColor,
+				artStyle: current.artStyle ?? "film-halation",
+				artOverlay: current.artOverlay ?? "none",
+				cinemaBars: current.cinemaBars ?? false,
+				beatSync: current.beatSync ?? false,
+				autoSfx: current.autoSfx ?? "auto",
+				sfxVolume: current.sfxVolume ?? 0.34,
+				speedCurve: current.speedCurve ?? "none",
+				transitionType: current.transitionType ?? "gl:BloomDissolve",
+			};
 		case "luxury-showcase":
 			return {
 				colorPreset: baseColor,

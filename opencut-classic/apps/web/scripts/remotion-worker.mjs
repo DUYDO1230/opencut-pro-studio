@@ -18,6 +18,7 @@ async function main() {
 		compositionId = "TriCoreOverlay",
 		outputLocation,
 		inputProps,
+		renderMode = "alpha-prores",
 	} = job;
 
 	await mkdir(cacheDir, { recursive: true });
@@ -45,20 +46,38 @@ async function main() {
 		logLevel: "error",
 	});
 
-	await renderMedia({
-		composition,
-		serveUrl,
-		codec: "prores",
-		proResProfile: "4444",
-		pixelFormat: "yuva444p10le",
-		imageFormat: "png",
-		inputProps,
-		outputLocation,
-		browserExecutable: browserExecutable || undefined,
-		overwrite: true,
-		muted: true,
-		logLevel: "error",
-	});
+	if (renderMode === "h264-scene") {
+		await renderMedia({
+			composition,
+			serveUrl,
+			codec: "h264",
+			crf: 16,
+			pixelFormat: "yuv420p",
+			imageFormat: "jpeg",
+			jpegQuality: 94,
+			inputProps,
+			outputLocation,
+			browserExecutable: browserExecutable || undefined,
+			overwrite: true,
+			muted: true,
+			logLevel: "error",
+		});
+	} else {
+		await renderMedia({
+			composition,
+			serveUrl,
+			codec: "prores",
+			proResProfile: "4444",
+			pixelFormat: "yuva444p10le",
+			imageFormat: "png",
+			inputProps,
+			outputLocation,
+			browserExecutable: browserExecutable || undefined,
+			overwrite: true,
+			muted: true,
+			logLevel: "error",
+		});
+	}
 
 	process.stdout.write(
 		JSON.stringify({

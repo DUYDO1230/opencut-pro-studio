@@ -51,6 +51,11 @@ import {
 	MOTION_ART_OVERLAYS,
 } from "@/lib/render/motion-art-compositor";
 import {
+	produceHybridEditorialLaunch,
+	type HybridEditorialLaunchSpec,
+	type HybridEditorialMetric,
+} from "@/lib/render/hybrid-editorial-engine";
+import {
 	REMOTION_TEMPLATES,
 	type RemotionOverlayPropsInput,
 } from "@/lib/render/remotion-bridge";
@@ -126,7 +131,7 @@ export async function GET(request: NextRequest) {
 		const origin = resolvePublicOrigin({ request });
 		return jsonWithCors({
 			body: {
-				version: "4.0.0-core",
+				version: "4.1.0-editorial",
 				endpointUrl: `${origin}/api/muse`,
 				authMode: process.env.MUSE_API_KEY?.trim()
 					? "bearer_or_x_api_key"
@@ -134,7 +139,7 @@ export async function GET(request: NextRequest) {
 				tool: {
 					name: "opencut_auto_edit",
 					description:
-						"OpenCut Tri-Core Artistic Cinema Studio v4.0: combines Real Remotion 4 TSX Motion Graphics (spring physics, <Sequence>, @remotion/motion-blur, @remotion/shapes), HyperFrames Virtual-Clock 30fps Pipe + True Three.js 3D WebGL + Custom HTML/GSAP Stages, and FFmpeg 8.1.2 Multi-Track Spatial Layouts (split-vertical, grid-2x2, pip) + True Highlight Halation + Audio-Reactive PCM Energy Envelope + Director Blueprints while preserving 100% original BT.709 colors ('Original').",
+						"OpenCut Hybrid Editorial Cinema Studio v4.1: combines 3-Tier Editorial Luxury Launch Films (produce_editorial_launch — HyperFrames Full-Bleed Cinema Opening & 3D macOS Browser + Remotion 4 Spring Bento Grid & Interactive CTA/Cartier End Card + FFmpeg Split-Screen & WebGL GLSL Transitions + Highlight Halation + VoiceStudio + BGM Ducking) alongside full Tri-Core NLE editing while preserving 100% original BT.709 colors ('Original').",
 					parameters: {
 						type: "object",
 						required: ["action", "payload"],
@@ -153,6 +158,7 @@ export async function GET(request: NextRequest) {
 									"register_character",
 									"list_characters",
 									"produce_cartoon_episode",
+									"produce_editorial_launch",
 									"upload_asset",
 									"render_export",
 								],
@@ -208,7 +214,12 @@ export async function GET(request: NextRequest) {
 										type: "string",
 										enum: [...DIRECTOR_EDIT_STYLES],
 										description:
-											"AI Director artistic editing blueprint (e.g. 'luxury-showcase', 'cinematic-poetic', 'rhythm-montage', 'standard') that composes camera angles, motion art overlays, SFX & pacing while keeping 'Original' color unless changed.",
+											"AI Director artistic editing blueprint ('editorial-launch' recommended clean cinema default, plus 'luxury-showcase', 'cinematic-poetic', 'rhythm-montage', 'standard') preserving 'Original' BT.709 colors.",
+									},
+									launchSpec: {
+										type: "object",
+										description:
+											"Payload for action='produce_editorial_launch': { brandName, locationTag, tagline, taglineItalic, websiteUrl, contactText, splitLabel, darkSectionTitle, darkSectionSub, darkTags[], ctaHeadline, ctaButtonText, metrics: [{value, label}], media: { openingHero, openingFocus, bentoPrimary, bentoSecondaryLeft, bentoSecondaryRight, webHome, webHomeCrop, splitTopPhoto, splitBottomWeb, splitBottomCrop, darkShowcaseWeb, darkShowcaseCrop, ctaWeb, ctaWebCrop }, voiceover: { text, voice, rate }, bgm: { url, volume } }",
 									},
 									artStyle: {
 										type: "string",
@@ -561,13 +572,14 @@ export async function GET(request: NextRequest) {
 		body: {
 			status: "online",
 			name: "OpenCut Muse.ai Bridge Gateway",
-			version: "4.0.0-core",
+			version: "4.1.0-editorial",
 			authMode: process.env.MUSE_API_KEY?.trim()
 				? "bearer_or_x_api_key"
 				: "open",
 			description:
-				"OpenCut Tri-Core Artistic Cinema Studio v4.0: Remotion 4 Real TSX Compositor + HyperFrames Virtual-Clock 3D Three.js Pipe + FFmpeg Multi-Track Optics & Spatial Layouts + BT.709 Color-True Pipeline",
+				"OpenCut Hybrid Editorial Cinema Studio v4.1: 3-Tier Editorial Luxury Launch (HyperFrames Full-Bleed Cinema + Remotion 4 Spring Bento & CTA/EndCard + FFmpeg Split-Screen & WebGL GLSL) + Full Tri-Core BT.709 Pipeline",
 			supportedActions: [
+				"produce_editorial_launch",
 				"analyze_video",
 				"analyze_audio_beats",
 				"create_auto_edit",
@@ -1223,6 +1235,202 @@ export async function POST(request: NextRequest) {
 						...saved,
 						...(saved.assetUrl ? { publicAssetUrl: `${origin}${saved.assetUrl}` } : {}),
 					},
+				},
+			});
+		}
+
+		if (action === "produce_editorial_launch") {
+			const payloadObj =
+				typeof payload === "object" && payload !== null ? payload : {};
+			const specObj =
+				"launchSpec" in payloadObj &&
+				typeof payloadObj.launchSpec === "object" &&
+				payloadObj.launchSpec !== null
+					? payloadObj.launchSpec
+					: payloadObj;
+			const brandName = readOptionalString({ obj: specObj, key: "brandName" });
+			const mediaObj =
+				"media" in specObj &&
+				typeof specObj.media === "object" &&
+				specObj.media !== null
+					? specObj.media
+					: null;
+			const openingHero = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "openingHero" })
+				: undefined;
+			const bentoPrimary = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "bentoPrimary" })
+				: undefined;
+			const bentoSecondaryLeft = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "bentoSecondaryLeft" })
+				: undefined;
+			const bentoSecondaryRight = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "bentoSecondaryRight" })
+				: undefined;
+			const webHome = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "webHome" })
+				: undefined;
+			const splitTopPhoto = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "splitTopPhoto" })
+				: undefined;
+			const splitBottomWeb = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "splitBottomWeb" })
+				: undefined;
+			const darkShowcaseWeb = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "darkShowcaseWeb" })
+				: undefined;
+			const ctaWeb = mediaObj
+				? readOptionalString({ obj: mediaObj, key: "ctaWeb" })
+				: undefined;
+
+			if (!brandName || !openingHero || !webHome) {
+				return jsonWithCors({
+					body: {
+						error:
+							"Missing required brandName, media.openingHero, or media.webHome for produce_editorial_launch",
+					},
+					status: 400,
+				});
+			}
+
+			const rawMetrics =
+				"metrics" in specObj && Array.isArray(specObj.metrics)
+					? specObj.metrics
+					: [];
+			const metrics: HybridEditorialMetric[] = [];
+			for (const item of rawMetrics) {
+				if (typeof item === "object" && item !== null) {
+					const val = readOptionalString({ obj: item, key: "value" });
+					const lbl = readOptionalString({ obj: item, key: "label" });
+					if (val && lbl) metrics.push({ value: val, label: lbl });
+				}
+			}
+
+			const rawDarkTags =
+				"darkTags" in specObj && Array.isArray(specObj.darkTags)
+					? specObj.darkTags.filter((x): x is string => typeof x === "string")
+					: undefined;
+
+			const rawBgm =
+				"bgm" in specObj &&
+				typeof specObj.bgm === "object" &&
+				specObj.bgm !== null
+					? specObj.bgm
+					: "bgm" in payloadObj &&
+							typeof payloadObj.bgm === "object" &&
+							payloadObj.bgm !== null
+						? payloadObj.bgm
+						: null;
+			const voInput = readVoiceoverInput({ payload: specObj }) ?? readVoiceoverInput({ payload: payloadObj });
+			const launchProjectId = `muse_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+			const launchSpec: HybridEditorialLaunchSpec = {
+				brandName,
+				locationTag: readOptionalString({ obj: specObj, key: "locationTag" }),
+				prologueTag: readOptionalString({ obj: specObj, key: "prologueTag" }),
+				openingEyebrow: readOptionalString({ obj: specObj, key: "openingEyebrow" }),
+				openingSubtitle: readOptionalString({ obj: specObj, key: "openingSubtitle" }),
+				bentoEyebrow: readOptionalString({ obj: specObj, key: "bentoEyebrow" }),
+				bentoTitle: readOptionalString({ obj: specObj, key: "bentoTitle" }),
+				bentoTopTag: readOptionalString({ obj: specObj, key: "bentoTopTag" }),
+				bentoPrimaryLabel: readOptionalString({ obj: specObj, key: "bentoPrimaryLabel" }),
+				browserEyebrow: readOptionalString({ obj: specObj, key: "browserEyebrow" }),
+				tagline: readOptionalString({ obj: specObj, key: "tagline" }),
+				taglineItalic: readOptionalString({ obj: specObj, key: "taglineItalic" }),
+				websiteUrl: readOptionalString({ obj: specObj, key: "websiteUrl" }),
+				contactText: readOptionalString({ obj: specObj, key: "contactText" }),
+				splitLabel: readOptionalString({ obj: specObj, key: "splitLabel" }),
+				darkSectionEyebrow: readOptionalString({ obj: specObj, key: "darkSectionEyebrow" }),
+				darkSectionTitle: readOptionalString({ obj: specObj, key: "darkSectionTitle" }),
+				darkSectionSub: readOptionalString({ obj: specObj, key: "darkSectionSub" }),
+				darkSectionUrl: readOptionalString({ obj: specObj, key: "darkSectionUrl" }),
+				darkTags: rawDarkTags,
+				ctaEyebrow: readOptionalString({ obj: specObj, key: "ctaEyebrow" }),
+				ctaHeadline: readOptionalString({ obj: specObj, key: "ctaHeadline" }),
+				ctaWebUrl: readOptionalString({ obj: specObj, key: "ctaWebUrl" }),
+				ctaButtonText: readOptionalString({ obj: specObj, key: "ctaButtonText" }),
+				endEyebrow: readOptionalString({ obj: specObj, key: "endEyebrow" }),
+				metrics: metrics.length > 0 ? metrics : undefined,
+				media: {
+					openingHero,
+					openingFocus: mediaObj
+						? readOptionalString({ obj: mediaObj, key: "openingFocus" })
+						: undefined,
+					bentoPrimary: bentoPrimary ?? openingHero,
+					bentoSecondaryLeft: bentoSecondaryLeft ?? bentoPrimary ?? openingHero,
+					bentoSecondaryRight:
+						bentoSecondaryRight ?? bentoSecondaryLeft ?? openingHero,
+					webHome,
+					webHomeCrop: mediaObj
+						? readOptionalString({ obj: mediaObj, key: "webHomeCrop" })
+						: undefined,
+					splitTopPhoto: splitTopPhoto ?? bentoSecondaryRight ?? openingHero,
+					splitBottomWeb: splitBottomWeb ?? webHome,
+					splitBottomCrop: mediaObj
+						? readOptionalString({ obj: mediaObj, key: "splitBottomCrop" })
+						: undefined,
+					darkShowcaseWeb: darkShowcaseWeb ?? webHome,
+					darkShowcaseCrop: mediaObj
+						? readOptionalString({ obj: mediaObj, key: "darkShowcaseCrop" })
+						: undefined,
+					ctaWeb: ctaWeb ?? webHome,
+					ctaWebCrop: mediaObj
+						? readOptionalString({ obj: mediaObj, key: "ctaWebCrop" })
+						: undefined,
+				},
+				voiceover: voInput
+					? {
+							text: voInput.text,
+							voice: voInput.voice,
+							rate: voInput.rate,
+						}
+					: undefined,
+				bgmUrl: rawBgm
+					? readOptionalString({ obj: rawBgm, key: "url" })
+					: undefined,
+				bgmVolume: rawBgm
+					? readOptionalNumber({ obj: rawBgm, key: "volume" })
+					: undefined,
+				bgmDucking: rawBgm
+					? readOptionalBoolean({ obj: rawBgm, key: "ducking" }) !== false
+					: true,
+				outputFilename: `${launchProjectId}.mp4`,
+				hardwareAccel: readOptionalString({ obj: payloadObj, key: "hardwareAccel" }),
+			};
+
+			const launchRes = await produceHybridEditorialLaunch(launchSpec);
+			const { project, timelineSummary } = buildMuseSerializedProject({
+				action: "produce_editorial_launch",
+				payload: {
+					targetRatio: "9:16",
+					editStyle: "editorial-launch",
+					colorPreset: "Original",
+					video: {
+						title: `${brandName} — Editorial Launch`,
+						videoUrl: `${origin}${launchRes.render.downloadUrl}`,
+						duration: launchRes.render.durationSeconds,
+					},
+				},
+			});
+			project.metadata.id = launchProjectId;
+			const savedPath = await saveMuseProject({ project });
+
+			return jsonWithCors({
+				body: {
+					success: true,
+					persisted: true,
+					savedPath,
+					actionExecuted: "produce_editorial_launch",
+					projectId: launchProjectId,
+					editorUrl: `${origin}/editor/${launchProjectId}`,
+					downloadUrl: `${origin}${launchRes.render.downloadUrl}`,
+					renderedPath: launchRes.render.outputPath,
+					tiersUsed: launchRes.tiersUsed,
+					render: {
+						...launchRes.render,
+						publicDownloadUrl: `${origin}${launchRes.render.downloadUrl}`,
+					},
+					timelineSummary,
 				},
 			});
 		}

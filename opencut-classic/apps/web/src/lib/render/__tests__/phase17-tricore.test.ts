@@ -210,7 +210,7 @@ describe("Phase 17 Tri-Core Remotion + HyperFrames + FFmpeg Deep Studio (v4.0.0-
 		expect(res.status).toBe(200);
 		const schema: unknown = await res.json();
 		expect(schema).toMatchObject({
-			version: "4.0.0-core",
+			version: expect.stringMatching(/^4\.\d+\.\d+/),
 			tool: {
 				parameters: {
 					properties: {

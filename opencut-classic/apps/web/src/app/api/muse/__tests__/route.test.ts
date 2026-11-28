@@ -101,7 +101,7 @@ describe("/api/muse Gateway Route (CORS, Schema, Auth, Persistence)", () => {
 			const schemaRes = await GET(schemaReq);
 			const rawSchema: unknown = await schemaRes.json();
 			expect(rawSchema).toMatchObject({
-				version: "4.0.0-core",
+				version: "4.1.0-editorial",
 				tool: {
 					parameters: {
 						properties: {
@@ -362,7 +362,7 @@ describe("/api/muse Gateway Route (CORS, Schema, Auth, Persistence)", () => {
 			expect(statusRes.status).toBe(200);
 			const statusJson: unknown = await statusRes.json();
 			expect(statusJson).toMatchObject({
-				version: "4.0.0-core",
+				version: "4.1.0-editorial",
 				supportedActions: expect.arrayContaining([
 					"analyze_video",
 					"analyze_audio_beats",
@@ -384,7 +384,7 @@ describe("/api/muse Gateway Route (CORS, Schema, Auth, Persistence)", () => {
 			expect(schemaRes.status).toBe(200);
 			const schemaJson: unknown = await schemaRes.json();
 			expect(schemaJson).toMatchObject({
-				version: "4.0.0-core",
+				version: "4.1.0-editorial",
 			});
 
 			const schemaStr = JSON.stringify(schemaJson);

@@ -8,7 +8,7 @@ import {
 	useVideoConfig,
 } from "remotion";
 import { CameraMotionBlur, Trail } from "@remotion/motion-blur";
-import { Circle, Rect, Star } from "@remotion/shapes";
+import { Circle, Rect } from "@remotion/shapes";
 
 export type TriCoreOverlayProps = {
 	template: string;
@@ -65,80 +65,94 @@ const LuxuryCalloutScene: React.FC<TriCoreOverlayProps> = ({
 		{ extrapolateLeft: "clamp", extrapolateRight: "clamp" },
 	);
 
-	const translateY = interpolate(enter, [0, 1], [38, 0]);
-	const scale = interpolate(enter, [0, 1], [0.86, 1]) + energy * 0.03;
-	const lineProgress = interpolate(frame, [4, 22], [0, 1], {
+	const translateY = interpolate(enter, [0, 1], [26, 0]);
+	const lineProgress = interpolate(frame, [4, 24], [0, 1], {
 		extrapolateLeft: "clamp",
 		extrapolateRight: "clamp",
 	});
-	const starRot = frame * 4;
-	const titleSize = Math.round(Math.max(20, width * 0.05));
+	const titleSize = Math.round(Math.max(24, width * 0.062));
+	const champagne = accentColor && accentColor !== "#facc15" ? accentColor : "#C2A578";
 
 	return (
 		<AbsoluteFill style={{ pointerEvents: "none", opacity: exitOpacity }}>
+			{/* Soft cinematic bottom gradient scrim — no hard yellow box or spinning star */}
 			<div
 				style={{
 					position: "absolute",
-					left: "7%",
-					right: "7%",
-					bottom: "10%",
-					transform: `translateY(${translateY}px) scale(${scale.toFixed(3)})`,
-					padding: "16px 20px",
-					borderRadius: 18,
-					background: "rgba(10, 12, 18, 0.76)",
-					border: `2px solid ${accentColor}`,
-					boxShadow: `0 12px 34px rgba(0,0,0,0.55), 0 0 ${Math.round(12 + energy * 24)}px ${accentColor}88`,
-					fontFamily: '"Segoe UI Emoji", "Segoe UI", Arial, sans-serif',
-					color: "#fffbeb",
+					left: 0,
+					right: 0,
+					bottom: 0,
+					padding: "78px 42px 68px",
+					background:
+						"linear-gradient(180deg, rgba(8,7,6,0) 0%, rgba(8,7,6,0.58) 42%, rgba(8,7,6,0.92) 100%)",
+					transform: `translateY(${translateY}px)`,
+					fontFamily: '"Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif',
+					color: "#F6F2EA",
 				}}
 			>
-				<div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-					<div style={{ transform: `rotate(${starRot}deg)`, display: "flex" }}>
-						<Star
-							points={5}
-							innerRadius={6}
-							outerRadius={13}
-							fill={accentColor}
-						/>
-					</div>
+				<div
+					style={{
+						display: "flex",
+						alignItems: "center",
+						gap: 10,
+						marginBottom: 10,
+					}}
+				>
 					<span
 						style={{
-							fontSize: Math.round(titleSize * 0.56),
-							fontWeight: 700,
-							letterSpacing: "0.1em",
-							color: accentColor,
+							display: "inline-block",
+							width: Math.round(22 + energy * 12),
+							height: 1,
+							background: champagne,
+						}}
+					/>
+					<span
+						style={{
+							fontSize: Math.round(Math.max(11, titleSize * 0.28)),
+							fontWeight: 600,
+							letterSpacing: "0.32em",
+							color: champagne,
 							textTransform: "uppercase",
 						}}
 					>
-						{badgeText || "SIGNATURE"}
+						{badgeText || "BESPOKE ATELIER"}
 					</span>
 				</div>
 
-				<div style={{ fontSize: titleSize, fontWeight: 800, lineHeight: 1.18 }}>
+				<div
+					style={{
+						fontFamily: '"Times New Roman", Cambria, serif',
+						fontSize: titleSize,
+						fontWeight: 400,
+						letterSpacing: "0.08em",
+						lineHeight: 1.12,
+						color: "#F6F2EA",
+					}}
+				>
 					{titleText}
 				</div>
+
+				<div
+					style={{
+						marginTop: 14,
+						height: 1,
+						width: `${Math.round(lineProgress * 68)}%`,
+						background: `linear-gradient(90deg, ${champagne}, rgba(194,165,120,0.08))`,
+					}}
+				/>
 
 				{subtitleText ? (
 					<div
 						style={{
-							marginTop: 5,
-							fontSize: Math.round(titleSize * 0.62),
-							color: "#e2e8f0",
+							marginTop: 12,
+							fontSize: Math.round(Math.max(13, titleSize * 0.34)),
+							letterSpacing: "0.12em",
+							color: "rgba(246,242,234,0.76)",
 						}}
 					>
 						{subtitleText}
 					</div>
 				) : null}
-
-				<div
-					style={{
-						marginTop: 10,
-						height: 3,
-						width: `${Math.round(lineProgress * 100)}%`,
-						borderRadius: 99,
-						background: `linear-gradient(90deg, ${accentColor}, #fef08a, transparent)`,
-					}}
-				/>
 			</div>
 		</AbsoluteFill>
 	);
@@ -303,8 +317,9 @@ const BrandEndCardScene: React.FC<TriCoreOverlayProps> = ({
 	const frame = useCurrentFrame();
 	const { fps, durationInFrames, width } = useVideoConfig();
 	const energy = sampleEnergy({ audioEnvelope, frame, total: durationInFrames });
-	const pop = spring({ frame, fps, config: { damping: 12, stiffness: 125 } });
-	const size = Math.round(Math.max(24, width * 0.056));
+	const pop = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
+	const size = Math.round(Math.max(28, width * 0.068));
+	const champagne = accentColor && accentColor !== "#facc15" ? accentColor : "#C2A578";
 
 	return (
 		<AbsoluteFill
@@ -313,31 +328,67 @@ const BrandEndCardScene: React.FC<TriCoreOverlayProps> = ({
 				alignItems: "center",
 				pointerEvents: "none",
 				opacity: pop,
+				background:
+					"radial-gradient(circle at 50% 48%, rgba(11,10,9,0.88) 0%, rgba(11,10,9,0.68) 65%, rgba(11,10,9,0.35) 100%)",
 			}}
 		>
 			<div
 				style={{
-					padding: "24px 28px",
-					borderRadius: 22,
-					background: "rgba(10, 12, 18, 0.82)",
-					border: `2px solid ${accentColor}`,
+					padding: "28px 32px",
 					textAlign: "center",
-					transform: `scale(${(0.9 + pop * 0.1 + energy * 0.03).toFixed(3)})`,
-					fontFamily: '"Segoe UI Emoji", "Segoe UI", sans-serif',
-					maxWidth: "84%",
+					transform: `translateY(${interpolate(pop, [0, 1], [18, 0])}px)`,
+					fontFamily: '"Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif',
+					maxWidth: "88%",
 				}}
 			>
-				<div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
-					<Circle radius={18} fill={accentColor} />
+				<div style={{ display: "flex", justifyContent: "center", marginBottom: 14, opacity: 0.7 }}>
+					<Circle radius={4} fill={champagne} />
 				</div>
-				<div style={{ fontSize: Math.round(size * 0.5), color: accentColor, letterSpacing: "0.14em" }}>
-					{badgeText || "CRAFTED STUDIO"}
+				<div
+					style={{
+						fontSize: Math.round(Math.max(11, size * 0.26)),
+						color: champagne,
+						letterSpacing: "0.34em",
+						fontWeight: 600,
+						textTransform: "uppercase",
+					}}
+				>
+					{badgeText || "NOW LIVE ONLINE"}
 				</div>
-				<div style={{ fontSize: size, fontWeight: 800, color: "#fffbeb", marginTop: 6 }}>
+				<div
+					style={{
+						fontFamily: '"Times New Roman", Cambria, serif',
+						fontSize: size,
+						fontWeight: 400,
+						letterSpacing: "0.14em",
+						color: "#F6F2EA",
+						marginTop: 14,
+					}}
+				>
 					{titleText}
 				</div>
+				<div
+					style={{
+						width: `${Math.round(52 + pop * 48 + energy * 16)}px`,
+						height: 1,
+						background: champagne,
+						margin: "20px auto",
+						opacity: 0.72,
+					}}
+				/>
 				{subtitleText ? (
-					<div style={{ fontSize: Math.round(size * 0.56), color: "#cbd5e1", marginTop: 6 }}>
+					<div
+						style={{
+							display: "inline-block",
+							padding: "8px 22px",
+							borderRadius: 99,
+							border: `1px solid ${champagne}66`,
+							background: "rgba(255,255,255,0.04)",
+							fontSize: Math.round(Math.max(14, size * 0.38)),
+							color: "#F6F2EA",
+							letterSpacing: "0.08em",
+						}}
+					>
 						{subtitleText}
 					</div>
 				) : null}

@@ -267,7 +267,7 @@ describe("Phase 16 Artistic Cinema, Motion Art & WebGL Shader Fusion (v3.6.0-cin
 		expect(res.status).toBe(200);
 		const rawSchema: unknown = await res.json();
 		expect(rawSchema).toMatchObject({
-			version: "4.0.0-core",
+			version: "4.1.0-editorial",
 			tool: {
 				parameters: {
 					properties: {

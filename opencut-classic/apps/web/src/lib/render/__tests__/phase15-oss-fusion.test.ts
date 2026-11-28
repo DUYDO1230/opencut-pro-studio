@@ -41,7 +41,7 @@ describe("Phase 15 CapCut Pro Viral Parity & OSS Core Fusion (v3.5.0-capcut)", (
 		expect(res.status).toBe(200);
 		const rawSchema: unknown = await res.json();
 		expect(rawSchema).toMatchObject({
-			version: "4.0.0-core",
+			version: "4.1.0-editorial",
 			tool: {
 				parameters: {
 					properties: {
